@@ -218,7 +218,7 @@
             <span class="badge" id="version-badge">Checking version</span>
         </div>
 
-        <a href="https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading">Loading latest release</a>
+        <a href="https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading" download>Loading latest release</a>
 
         <div class="whats-new" id="whats-new"></div>
 
@@ -238,7 +238,7 @@
         const ORG = "Velo-Client";
         const REPO = "Velo-Client";
         const VERSION_JSON = `https://raw.githubusercontent.com/${ORG}/${REPO}/refs/heads/main/version.json`;
-        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe";
+        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe";
 
         const btn = document.getElementById("download-btn");
         const badge = document.getElementById("version-badge");
