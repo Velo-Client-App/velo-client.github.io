@@ -218,7 +218,7 @@
             <span class="badge" id="version-badge">Checking version</span>
         </div>
 
-        <a href="https://github.com/Velo-Client/Velo-Client/releases/latest" id="download-btn" class="btn is-loading">Loading latest release</a>
+        <a href="https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading">Loading latest release</a>
 
         <div class="whats-new" id="whats-new"></div>
 
@@ -238,12 +238,13 @@
         const ORG = "Velo-Client";
         const REPO = "Velo-Client";
         const VERSION_JSON = `https://raw.githubusercontent.com/${ORG}/${REPO}/refs/heads/main/version.json`;
-        const RELEASES_LATEST = `https://github.com/${ORG}/${REPO}/releases/latest`;
-        const DOWNLOAD_TEMPLATE = (tag) => `https://github.com/${ORG}/${REPO}/releases/download/${tag}/Velo.Client.exe`;
+        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe";
 
         const btn = document.getElementById("download-btn");
         const badge = document.getElementById("version-badge");
         const whatsNew = document.getElementById("whats-new");
+
+        btn.href = DOWNLOAD_URL;
 
         async function loadLatest() {
             try {
@@ -254,9 +255,6 @@
                 if (!tag) throw new Error("No version field");
 
                 badge.textContent = `Latest: ${tag}`;
-                btn.textContent = `Download ${tag}`;
-                btn.href = DOWNLOAD_TEMPLATE(tag);
-                btn.classList.remove("is-loading");
 
                 if (data.notes) {
                     whatsNew.textContent = data.notes;
@@ -265,8 +263,9 @@
                 }
             } catch (e) {
                 badge.textContent = "Latest version";
-                btn.textContent = "Download Latest Version";
-                btn.href = RELEASES_LATEST;
+            } finally {
+                btn.textContent = "Download Velo-Client";
+                btn.href = DOWNLOAD_URL;
                 btn.classList.remove("is-loading");
             }
         }
