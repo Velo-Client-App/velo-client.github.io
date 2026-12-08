@@ -218,7 +218,7 @@
             <span class="badge" id="version-badge">Checking version</span>
         </div>
 
-        <a href="https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading" download>Loading latest release</a>
+        <a href="#" id="download-btn" class="btn is-loading" download>Loading latest release</a>
 
         <div class="whats-new" id="whats-new"></div>
 
@@ -238,16 +238,14 @@
         const ORG = "Velo-Client";
         const REPO = "Velo-Client";
         const VERSION_JSON = `https://raw.githubusercontent.com/${ORG}/${REPO}/refs/heads/main/version.json`;
-        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe";
+        const DOWNLOAD_URL = "https://raw.githubusercontent.com/Velo-Client-App/velo-client.github.io/main/Velo-Client%20Setup.exe";
 
         const btn = document.getElementById("download-btn");
         const badge = document.getElementById("version-badge");
         const whatsNew = document.getElementById("whats-new");
 
-        btn.href = DOWNLOAD_URL;
-
-        // Auto-start download on page load
-        function autoDownload() {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
             const a = document.createElement("a");
             a.href = DOWNLOAD_URL;
             a.download = "Velo-Client Setup.exe";
@@ -255,7 +253,13 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-        }
+
+            const original = btn.textContent;
+            btn.textContent = "Download started ✓";
+            setTimeout(() => {
+                btn.textContent = original;
+            }, 2500);
+        });
 
         async function loadLatest() {
             try {
@@ -276,12 +280,10 @@
                 badge.textContent = "Latest version";
             } finally {
                 btn.textContent = "Download Velo-Client";
-                btn.href = DOWNLOAD_URL;
                 btn.classList.remove("is-loading");
             }
         }
-        
-        autoDownload();
+
         loadLatest();
     </script>
 
