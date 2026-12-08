@@ -218,7 +218,7 @@
             <span class="badge" id="version-badge">Checking version</span>
         </div>
 
-        <a href="https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading" download>Loading latest release</a>
+        <a href="https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe" id="download-btn" class="btn is-loading" download>Loading latest release</a>
 
         <div class="whats-new" id="whats-new"></div>
 
@@ -238,13 +238,24 @@
         const ORG = "Velo-Client";
         const REPO = "Velo-Client";
         const VERSION_JSON = `https://raw.githubusercontent.com/${ORG}/${REPO}/refs/heads/main/version.json`;
-        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/blob/main/Velo-Client%20Setup.exe";
+        const DOWNLOAD_URL = "https://github.com/Velo-Client-App/velo-client.github.io/raw/main/Velo-Client%20Setup.exe";
 
         const btn = document.getElementById("download-btn");
         const badge = document.getElementById("version-badge");
         const whatsNew = document.getElementById("whats-new");
 
         btn.href = DOWNLOAD_URL;
+
+        // Auto-start download on page load
+        function autoDownload() {
+            const a = document.createElement("a");
+            a.href = DOWNLOAD_URL;
+            a.download = "Velo-Client Setup.exe";
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
 
         async function loadLatest() {
             try {
@@ -269,7 +280,8 @@
                 btn.classList.remove("is-loading");
             }
         }
-
+        
+        autoDownload();
         loadLatest();
     </script>
 
